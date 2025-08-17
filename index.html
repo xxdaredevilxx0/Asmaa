@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Asmaa</title>
+  <style>
+    :root {
+      --app-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: var(--app-height);
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      background: #000; /* خلفية سوداء */
+    }
+
+    .background-letter {
+      position: absolute;
+      color: #ff69b4;
+      font-weight: bold;
+      opacity: 0;
+      text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+      animation: fadeInOut 8s ease-in-out forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: scale(0.8); }
+      20% { opacity: 1; transform: scale(1); }
+      80% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.2); }
+    }
+
+    .message {
+      position: relative;
+      color: #ff69b4;
+      font-size: 2em;
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+      opacity: 0;
+      transition: opacity 2s ease;
+      z-index: 10;
+      padding: 0 10px;
+    }
+
+    .show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="letters-container"></div>
+
+  <!-- الرسائل -->
+  <div id="messages" class="message"></div>
+
+  <script>
+    // fix height issue on mobile
+    function setAppHeight() {
+      document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+    }
+    window.addEventListener('resize', setAppHeight);
+    setAppHeight();
+
+    // background letters
+    const letters = ['A', 'S', 'M', 'A', 'A'];
+    const colors = ['#ff69b4', '#ffb6c1', '#ba55d3', '#87cefa'];
+    const container = document.getElementById('letters-container');
+
+    function createBackgroundLetter() {
+      const letter = document.createElement('div');
+      letter.classList.add('background-letter');
+      letter.textContent = letters[Math.floor(Math.random() * letters.length)];
+      letter.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+      // random position
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      letter.style.left = `${x}px`;
+      letter.style.top = `${y}px`;
+
+      // random size
+      const fontSize = Math.floor(Math.random() * 25) + 20;
+      letter.style.fontSize = `${fontSize}px`;
+
+      container.appendChild(letter);
+
+      setTimeout(() => letter.remove(), 8000);
+    }
+
+    // أخف: حرف جديد كل 700ms
+    setInterval(createBackgroundLetter, 700);
+
+    // messages
+    const messages = [
+      "Happy Birthday",
+      "12-09-2025",
+      "20+ years old",
+      "I Love You",
+      "You are my sunshine",
+      "You are my galaxy",
+      "You will always be my little sweetheart"
+    ];
+
+    const messageBox = document.getElementById("messages");
+    let index = 0;
+
+    function showNextMessage() {
+      if (index < messages.length) {
+        messageBox.textContent = messages[index];
+        messageBox.classList.add("show");
+
+        if (index === messages.length - 1) {
+          // آخر رسالة تفضل ثابتة
+          return;
+        }
+
+        setTimeout(() => {
+          messageBox.classList.remove("show");
+          index++;
+          setTimeout(showNextMessage, 1200);
+        }, 3000);
+      }
+    }
+
+    setTimeout(showNextMessage, 2000);
+  </script>
+</body>
+</html>
